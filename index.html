@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurityScope - Autonomous Security Research Tool</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="description" content="SecurityScope - Autonomous Security Research Tool for developers and security teams">
+    <meta name="keywords" content="security, vulnerability, scanning, OWASP, MITRE, AI, analysis">
+    <meta name="author" content="SecurityScope">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing SecurityScope...</div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <h1 class="logo-text">SecurityScope</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-section="scanner">Scanner</button>
+                    <button class="nav-btn" data-section="repositories">Repositories</button>
+                    <button class="nav-btn" data-section="findings">Findings</button>
+                    <button class="nav-btn" data-section="settings">Settings</button>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+                    <button class="notification-btn" id="notification-btn" title="Notifications">
+                        <span class="notification-count" id="notification-count">0</span>
+                        🔔
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2 class="section-title">Security Dashboard</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" id="quick-scan-btn">⚡ Quick Scan</button>
+                        <button class="btn btn-secondary" id="connect-github-btn">🔗 Connect GitHub</button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🔍</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="total-scans">24</div>
+                                <div class="stat-label">Total Scans</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon critical">⚠️</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="critical-issues">3</div>
+                                <div class="stat-label">Critical Issues</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🛠️</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="repositories-scanned">12</div>
+                                <div class="stat-label">Repositories</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="scan-time">2.3s</div>
+                                <div class="stat-label">Avg Scan Time</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-section">
+                        <h3 class="section-subtitle">Recent Activity</h3>
+                        <div class="activity-list" id="activity-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Security Frameworks -->
+                    <div class="dashboard-section">
+                        <h3 class="section-subtitle">Security Frameworks</h3>
+                        <div class="frameworks-grid">
+                            <div class="framework-item">
+                                <div class="framework-icon">🛡️</div>
+                                <div class="framework-content">
+                                    <div class="framework-name">MITRE ATT&CK</div>
+                                    <div class="framework-status">Active</div>
+                                </div>
+                            </div>
+                            <div class="framework-item">
+                                <div class="framework-icon">🔐</div>
+                                <div class="framework-content">
+                                    <div class="framework-name">OWASP Top 10</div>
+                                    <div class="framework-status">Active</div>
+                                </div>
+                            </div>
+                            <div class="framework-item">
+                                <div class="framework-icon">🤖</div>
+                                <div class="framework-content">
+                                    <div class="framework-name">OWASP LLM Top 10</div>
+                                    <div class="framework-status">Active</div>
+                                </div>
+                            </div>
+                            <div class="framework-item">
+                                <div class="framework-icon">☁️</div>
+                                <div class="framework-content">
+                                    <div class="framework-name">Cloud Security</div>
+                                    <div class="framework-status">Active</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-section">
+                        <h3 class="section-subtitle">Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn">
+                                <div class="action-icon">🔍</div>
+                                <div class="action-content">
+                                    <div class="action-title">New Scan</div>
+                                    <div class="action-desc">Start a security analysis</div>
+                                </div>
+                            </button>
+                            <button class="quick-action-btn">
+                                <div class="action-icon">📊</div>
+                                <div class="action-content">
+                                    <div class="action-title">Generate Report</div>
+                                    <div class="action-desc">Create compliance report</div>
+                                </div>
+                            </button>
+                            <button class="quick-action-btn">
+                                <div class="action-icon">🔧</div>
+                                <div class="action-content">
+                                    <div class="action-title">Apply Patches</div>
+                                    <div class="action-desc">Apply AI-generated fixes</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scanner Section -->
+            <section id="scanner" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Security Scanner</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="save-config-btn">💾 Save Config</button>
+                    </div>
+                </div>
+
+                <div class="scanner-container">
+                    <!-- Repository Input -->
+                    <div class="scanner-section">
+                        <h3 class="section-subtitle">Repository Analysis</h3>
+                        <div class="input-group">
+                            <label for="repo-url" class="input-label">GitHub Repository URL</label>
+                            <div class="input-with-btn">
+                                <input type="url" id="repo-url" class="input" placeholder="https://github.com/username/repository" value="https://github.com/microsoft/vscode">
+                                <button class="btn btn-primary" id="analyze-repo-btn">🔍 Analyze</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="scanner-section">
+                        <h3 class="section-subtitle">File Upload</h3>
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">Drop files here or click to upload</div>
+                            <div class="upload-info">Supports: .py, .js, .ts, .java, .go, .cpp, .cs, .php, .rb</div>
+                            <input type="file" id="file-input" multiple accept=".py,.js,.ts,.java,.go,.cpp,.cs,.php,.rb">
+                        </div>
+                    </div>
+
+                    <!-- Scan Configuration -->
+                    <div class="scanner-section">
+                        <h3 class="section-subtitle">Scan Configuration</h3>
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="mitre-attack" checked>
+                                    <span class="checkbox"></span>
+                                    MITRE ATT&CK Framework
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="owasp-top10" checked>
+                                    <span class="checkbox"></span>
+                                    OWASP Top 10
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="owasp-api" checked>
+                                    <span class="checkbox"></span>
+                                    OWASP API Security
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="owasp-llm" checked>
+                                    <span class="checkbox"></span>
+                                    OWASP LLM Top 10
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="cloud-security" checked>
+                                    <span class="checkbox"></span>
+                                    Cloud Security
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ai-security" checked>
+                                    <span class="checkbox"></span>
+                                    AI Security
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan Progress -->
+                    <div class="scanner-section">
+                        <div class="scan-progress" id="scan-progress" style="display: none;">
+                            <div class="progress-header">
+                                <h4 class="progress-title">Scanning in progress...</h4>
+                                <div class="progress-percentage" id="progress-percentage">0%</div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-status" id="progress-status">Initializing scan...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Repositories Section -->
+            <section id="repositories" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Repositories</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="refresh-repos-btn">🔄 Refresh</button>
+                        <button class="btn btn-primary" id="add-repo-btn">➕ Add Repository</button>
+                    </div>
+                </div>
+
+                <div class="repositories-container">
+                    <div class="repo-list" id="repo-list">
+                        <!-- Dynamic repository cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Findings Section -->
+            <section id="findings" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Security Findings</h2>
+                    <div class="section-actions">
+                        <select class="select" id="severity-filter">
+                            <option value="all">All Severities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <button class="btn btn-secondary" id="export-findings-btn">📊 Export Report</button>
+                    </div>
+                </div>
+
+                <div class="findings-container">
+                    <div class="findings-summary" id="findings-summary">
+                        <div class="summary-card critical">
+                            <div class="summary-icon">🔴</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="critical-count">3</div>
+                                <div class="summary-label">Critical</div>
+                            </div>
+                        </div>
+                        <div class="summary-card high">
+                            <div class="summary-icon">🟠</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="high-count">7</div>
+                                <div class="summary-label">High</div>
+                            </div>
+                        </div>
+                        <div class="summary-card medium">
+                            <div class="summary-icon">🟡</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="medium-count">12</div>
+                                <div class="summary-label">Medium</div>
+                            </div>
+                        </div>
+                        <div class="summary-card low">
+                            <div class="summary-icon">🟢</div>
+                            <div class="summary-content">
+                                <div class="summary-number" id="low-count">5</div>
+                                <div class="summary-label">Low</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="findings-list" id="findings-list">
+                        <!-- Dynamic findings cards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Settings</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" id="save-settings-btn">💾 Save Settings</button>
+                        <button class="btn btn-secondary" id="reset-settings-btn">🔄 Reset</button>
+                    </div>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-group">
+                        <h3 class="settings-title">🔐 API Configuration</h3>
+                        <div class="settings-form">
+                            <div class="input-group">
+                                <label for="openai-key" class="input-label">OpenAI API Key</label>
+                                <input type="password" id="openai-key" class="input" placeholder="sk-...">
+                            </div>
+                            <div class="input-group">
+                                <label for="github-token" class="input-label">GitHub Personal Access Token</label>
+                                <input type="password" id="github-token" class="input" placeholder="ghp_...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3 class="settings-title">🎨 Appearance</h3>
+                        <div class="settings-form">
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="dark-mode" checked>
+                                    <span class="checkbox"></span>
+                                    Dark Mode
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="animations" checked>
+                                    <span class="checkbox"></span>
+                                    Enable Animations
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3 class="settings-title">🔧 Scanner Settings</h3>
+                        <div class="settings-form">
+                            <div class="input-group">
+                                <label for="scan-depth" class="input-label">Scan Depth</label>
+                                <select class="select" id="scan-depth">
+                                    <option value="quick">Quick (Surface level)</option>
+                                    <option value="standard" selected>Standard (Recommended)</option>
+                                    <option value="deep">Deep (Comprehensive)</option>
+                                </select>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="auto-scan" checked>
+                                    <span class="checkbox"></span>
+                                    Auto-scan on Repository Add
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3 class="settings-title">📊 Notifications</h3>
+                        <div class="settings-form">
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="email-notifications">
+                                    <span class="checkbox"></span>
+                                    Email Notifications
+                                </label>
+                            </div>
+                            <div class="config-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="critical-only" checked>
+                                    <span class="checkbox"></span>
+                                    Critical Issues Only
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <!-- Finding Detail Modal -->
+        <div id="finding-modal" class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Finding Details</h3>
+                <button class="modal-close" id="close-finding-modal">✕</button>
+            </div>
+            <div class="modal-content" id="finding-modal-content">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="apply-patch-btn">🤖 Generate Patch</button>
+                <button class="btn btn-secondary" id="mark-fixed-btn">✓ Mark as Fixed</button>
+            </div>
+        </div>
+
+        <!-- Add Repository Modal -->
+        <div id="add-repo-modal" class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Repository</h3>
+                <button class="modal-close" id="close-add-repo-modal">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="input-group">
+                    <label for="new-repo-url" class="input-label">Repository URL</label>
+                    <input type="url" id="new-repo-url" class="input" placeholder="https://github.com/username/repository">
+                </div>
+                <div class="input-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="auto-scan-new" checked>
+                        <span class="checkbox"></span>
+                        Automatically scan after adding
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirm-add-repo-btn">Add Repository</button>
+            </div>
+        </div>
+
+        <!-- Scan Results Modal -->
+        <div id="scan-results-modal" class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Scan Results</h3>
+                <button class="modal-close" id="close-scan-results-modal">✕</button>
+            </div>
+            <div class="modal-content" id="scan-results-content">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="view-findings-btn">View All Findings</button>
+                <button class="btn btn-secondary" id="export-scan-btn">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/data.js"></script>
+</body>
+</html>
